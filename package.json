@@ -1,0 +1,20 @@
+{
+  "name": "hrm-pro",
+  "version": "1.0.0",
+  "description": "Human Resource Management System with TailwindCSS",
+  "main": "index.html",
+  "scripts": {
+    "dev": "pnpm exec tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "pnpm exec tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "keywords": [
+    "hrm",
+    "tailwindcss",
+    "spa"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

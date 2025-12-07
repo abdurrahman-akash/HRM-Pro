@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Bonus System</title>
+</head>
+<body>
+    <h1>Bonus System Test</h1>
+    <button onclick="addTestBonus()">Add Test Bonus</button>
+    <button onclick="viewBonuses()">View Bonuses</button>
+    <button onclick="clearBonuses()">Clear Bonuses</button>
+    <pre id="output"></pre>
+    
+    <script>
+        function addTestBonus() {
+            const testBonus = {
+                id: Date.now(),
+                employeeId: 1,
+                employeeName: "Test Employee",
+                amount: 1000,
+                reason: "Exceptional Performance",
+                timestamp: new Date().toISOString()
+            };
+            
+            const history = JSON.parse(localStorage.getItem('bonusHistory') || '[]');
+            history.push(testBonus);
+            localStorage.setItem('bonusHistory', JSON.stringify(history));
+            
+            document.getElementById('output').textContent = 'Bonus added!\n' + JSON.stringify(history, null, 2);
+        }
+        
+        function viewBonuses() {
+            const history = JSON.parse(localStorage.getItem('bonusHistory') || '[]');
+            document.getElementById('output').textContent = JSON.stringify(history, null, 2);
+        }
+        
+        function clearBonuses() {
+            localStorage.removeItem('bonusHistory');
+            document.getElementById('output').textContent = 'Bonuses cleared!';
+        }
+    </script>
+</body>
+</html>
